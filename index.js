@@ -13,7 +13,7 @@ dotenv.config();
 
 const app = express();
  app.use(cors({
-    origin: true,
+    origin: process.env.CLIENT_URL,
    credentials: true,
 }));
  app.use(express.json());
@@ -28,7 +28,7 @@ const app = express();
 
  const io = new Server(server, {
    cors: {
-      origin: true,
+      origin: process.env.CLIENT_URL,
       methods: ["GET", "POST"],
       credentials: true
    }
